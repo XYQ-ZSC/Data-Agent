@@ -12,6 +12,8 @@ export type TableDataViewMode = 'grid' | 'transpose';
 export interface SelectedTableRow {
   rowIndex: number;
   row: unknown[];
+  /** Set when the selected row is a staged (not yet inserted) row. */
+  pendingLocalId?: string;
 }
 
 export interface LoadDataOverrides extends Partial<TableDataQueryState> {}
@@ -55,6 +57,15 @@ export function formatCellValue(value: unknown): string {
   if (value === null || value === undefined) return 'NULL';
   if (typeof value === 'object') return JSON.stringify(value);
   return String(value);
+}
+
+/**
+ * AG Grid reports a change when values differ with `!==`; treat number 5 and
+ * string "5" (same rendered text) as unchanged to avoid staging no-op edits.
+ */
+export function isSameCellValue(next: unknown, current: unknown): boolean {
+  return next === current
+    || (typeof current === 'number' && formatCellValue(next) === formatCellValue(current));
 }
 
 export function getDisplayDbLabel(params: {
