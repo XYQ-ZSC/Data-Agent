@@ -35,7 +35,6 @@ export interface ExplorerTreeNodeProps {
   onViewDdl: (node: ExplorerNode) => void;
   onViewData: (node: ExplorerNode, highlightColumn?: string) => void;
   onTableOrViewDoubleClick: (node: ExplorerNode) => void;
-  onTableComment: (node: ExplorerNode) => void;
   onRename: (node: ExplorerNode) => void;
   onDelete: (node: ExplorerNode, type: ExplorerNodeType) => void;
   onOpenQueryConsole: (node: ExplorerNode) => void;
@@ -43,6 +42,7 @@ export interface ExplorerTreeNodeProps {
   onSqlGenerator: (node: ExplorerNode) => void;
   onGenerateSql: (node: ExplorerNode, statementType: SqlStatementType) => void;
   onCreateTable: (node: ExplorerNode) => void;
+  onDesignTable: (node: ExplorerNode) => void;
   onImportData: (node: ExplorerNode) => void;
   onExportData: (node: ExplorerNode) => void;
   onExportTablesWizard: (node: ExplorerNode) => void;
@@ -72,7 +72,6 @@ export function ExplorerTreeNode({
   onViewDdl,
   onViewData,
   onTableOrViewDoubleClick,
-  onTableComment,
   onRename,
   onDelete,
   onOpenQueryConsole,
@@ -80,6 +79,7 @@ export function ExplorerTreeNode({
   onSqlGenerator,
   onGenerateSql,
   onCreateTable,
+  onDesignTable,
   onImportData,
   onExportData,
   onExportTablesWizard,
@@ -275,11 +275,11 @@ export function ExplorerTreeNode({
           onSqlGenerator={onSqlGenerator}
           onGenerateSql={onGenerateSql}
           onCreateTable={onCreateTable}
+          onDesignTable={onDesignTable}
           onOpenErDiagram={onOpenErDiagram}
           onSchemaCompare={onSchemaCompare}
           onViewDdl={onViewDdl}
           onViewData={onViewData}
-          onTableComment={onTableComment}
           onRename={onRename}
           onDelete={onDelete}
           onImportData={onImportData}
